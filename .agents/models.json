@@ -1,0 +1,15 @@
+{
+  "claude": {
+    "model": { "deep": "opus", "standard": "sonnet" },
+    "tools": {
+      "read-only": ["Read", "Grep", "Glob", "Bash", "Write"],
+      "write": ["Read", "Grep", "Glob", "Edit", "Write", "Bash"],
+      "git": ["Read", "Grep", "Glob", "Bash", "Write"],
+      "tasks": ["Read", "Grep", "Glob", "Edit", "Write"],
+      "browser": null
+    }
+  },
+  "codex": {
+    "model_reasoning_effort": { "deep": "high", "standard": "medium" }
+  }
+}

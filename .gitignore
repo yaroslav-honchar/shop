@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+storybook-static/
+
+# Environment — never commit real values; .env.example is the template
+.env
+.env.*
+!.env.example
+
+# Test & coverage
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.lcov
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local data and dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.db
+
+# Secrets and keys
+*.pem
+*.key
+*.p12
+*.crt
+
+# Private working material: plans, ADRs, business notes, task work (gate, reviews, QA, screenshots)
+.work/
+.local/
+
+# Agent tooling — local state
+.omc/
+.playwright-mcp/
+.claude/settings.local.json
+.claude/worktrees/
+.codex/*.local.toml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp

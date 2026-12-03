@@ -1,0 +1,14 @@
+# Project config for Codex — read only when the project is trusted.
+# Permissions here mirror .claude/settings.json; command rules live in .codex/rules/*.rules.
+# Roles in .codex/agents/ are generated (pnpm harness:sync).
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.86", "--output-dir", ".work/_playwright"]
+
+# oh-my-claudecode is disabled for this repo (same as for Claude Code).
+[plugins."oh-my-claudecode@omc"]
+enabled = false

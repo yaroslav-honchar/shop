@@ -1,0 +1,27 @@
+# Codex exec policy for this repo. Mirrors the deny / ask lists of .claude/settings.json.
+# Check: codex execpolicy check --rules .codex/rules/harness.rules -- <command>
+
+# --- forbidden ---
+prefix_rule(pattern = ["gh", "pr", "merge"], decision = "forbidden", justification = "Only the engineer merges PRs.")
+prefix_rule(pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]], decision = "forbidden", justification = "No force pushes.")
+prefix_rule(pattern = ["git", "commit", ["--no-verify", "-n"]], decision = "forbidden", justification = "Hooks are never skipped.")
+prefix_rule(pattern = ["npx"], decision = "forbidden", justification = "Supply-chain policy: run package scripts with pnpm.")
+prefix_rule(pattern = ["pnpx"], decision = "forbidden", justification = "Supply-chain policy: run package scripts with pnpm.")
+prefix_rule(pattern = ["pnpm", "dlx"], decision = "forbidden", justification = "Supply-chain policy: run package scripts with pnpm.")
+prefix_rule(pattern = ["npm", "exec"], decision = "forbidden", justification = "Supply-chain policy: run package scripts with pnpm.")
+prefix_rule(pattern = ["cat", [".env", ".env.local", ".env.development", ".env.production", ".env.test"]], decision = "forbidden", justification = "Secrets are never read.")
+
+# --- ask the engineer ---
+prefix_rule(pattern = ["pnpm", ["add", "install", "i", "update", "up", "remove", "rm"]], decision = "prompt", justification = "Only the engineer installs packages (pnpm install --frozen-lockfile is allowed after approval).")
+prefix_rule(pattern = ["npm", ["install", "i"]], decision = "prompt", justification = "Only the engineer installs packages.")
+prefix_rule(pattern = ["yarn"], decision = "prompt", justification = "The repo uses pnpm.")
+prefix_rule(pattern = ["bun"], decision = "prompt", justification = "The repo uses pnpm.")
+prefix_rule(pattern = ["corepack"], decision = "prompt", justification = "Toolchain changes need the engineer.")
+prefix_rule(pattern = ["rm", ["-r", "-R", "-rf", "-fr", "-fR", "-Rf", "--recursive"]], decision = "prompt", justification = "Recursive deletes need the engineer.")
+prefix_rule(pattern = ["rmdir"], decision = "prompt", justification = "Deletes need the engineer.")
+prefix_rule(pattern = ["git", ["rm", "clean", "restore"]], decision = "prompt", justification = "Discards or deletes files.")
+prefix_rule(pattern = ["git", "reset", "--hard"], decision = "prompt", justification = "Discards changes.")
+prefix_rule(pattern = ["git", "checkout", ["--", "."]], decision = "prompt", justification = "Discards changes.")
+prefix_rule(pattern = ["git", "stash", ["drop", "clear"]], decision = "prompt", justification = "Discards changes.")
+prefix_rule(pattern = ["docker", "compose", "down", "-v"], decision = "prompt", justification = "Destroys database volumes.")
+prefix_rule(pattern = ["docker", "volume", "rm"], decision = "prompt", justification = "Destroys data.")
