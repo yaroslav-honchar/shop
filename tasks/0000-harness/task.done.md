@@ -33,3 +33,8 @@ Agents start with a clean context and follow written rules. One shared source av
 - none
 
 ## Result
+- Delivered AC-HN-01 … AC-HN-08.
+- Claude Code: a headless session sees the 10 project roles, the 5 project skills and the always-on rules; no oh-my-claudecode agents, skills or hook injections.
+- Codex (trusted project): loads `AGENTS.md`, the 5 project skills and the 10 project roles; oh-my-claudecode disabled; exec policy decisions checked with `codex execpolicy check`.
+- `pnpm harness:check` passes and detects drift of generated agents.
+- Known limitations: Codex exec policy matches command prefixes only (a flag at the end of a command is not caught; role instructions cover it). Rules for backend, storefront and admin are stubs until the system design task.

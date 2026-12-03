@@ -53,4 +53,4 @@ Outside tasks: `.work/business/` (ideas, plans, feature decomposition — the so
 
 ## Close a task
 
-Fill Result, `git mv task.progress.md task.done.md`. Do not delete completed tasks.
+Before the task's last commit: fill Result and `git mv task.progress.md task.done.md`, so the closing goes into that commit together with the last changes — never a separate closing commit. Do not delete completed tasks.

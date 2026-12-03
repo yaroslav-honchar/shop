@@ -50,11 +50,11 @@ Any Full signal → propose Full.
 10. **Final review** of the whole task → `.work/<task>/review/final/` → same triage. Fixes go into a separate commit — never amend.
 11. **QA** — unit tests are part of every phase. Then: `qa-backend-tester` when the API/MCP changed, `qa-client-tester` when a client app changed. Checklist and results in `.work/<task>/qa/run-<n>/`. Report to the engineer; the engineer validates bugs and directs fixes.
 12. **Fix → retest** the affected AC + smoke set.
-13. **Engineer's manual test** → draft the PR body, approval, save to `.work/<task>/pr-body.md` → `pr-manager` opens/updates the PR → the engineer merges.
-14. **Close** — fill Result, `git mv task.progress.md task.done.md`; `pr-manager` commits it.
+13. **Close in the last commit** — before the task's final commit, fill Result and `git mv task.progress.md task.done.md`; both go into that commit together with the last changes (never a separate closing commit).
+14. **Engineer's manual test** → draft the PR body, approval, save to `.work/<task>/pr-body.md` → `pr-manager` opens/updates the PR → the engineer merges.
 
 ## Lite flow
-Intake → `task-analyst` (short AC, no phases) → engineer approves AC → branch + `task.progress.md` → implementer (step by step when the engineer asks) → gate → one code reviewer (+ `security-reviewer` on a risky surface) → triage → engineer review → `pr-manager` → QA when behaviour changed → fixes and retest → close.
+Intake → `task-analyst` (short AC, no phases) → engineer approves AC → branch + `task.progress.md` → implementer (step by step when the engineer asks) → gate → one code reviewer (+ `security-reviewer` on a risky surface) → triage → engineer review → `pr-manager` → QA when behaviour changed → fixes and retest → close (Result + `task.done.md` in the last commit).
 
 ## Design tasks
 A design task (system design, a module design) produces documents in `tasks/<task>/` (e.g. `design.md`) and, after approval, the rules and module docs it defines. The main session drafts with the engineer; `security-reviewer` and the relevant code reviewer review the design for gaps; the engineer approves before rules are written.
